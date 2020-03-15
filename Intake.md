@@ -30,13 +30,44 @@ Again there is nothing really important in the imports. Just importing the libra
   public static CANSparkMax serializer1 = new CANSparkMax(consts.serializer1, MotorType.kBrushless);
 ```
 
-And again we have to create the motor controlers. Again not using static numbers like 4 but pulling numbers from constants. Java
+And again we have to create the motor controlers. Again not using static numbers like 4 but pulling numbers from [constants.Java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/Constants.java) 
+```java
+public void retrieveBall(double speed)
+  {
+    intake.set(speed);
+  }
+```
+This method just takes in a speed and sets the intake motor to that speed to intake balls. 
+```java
+public void outtakeBall(double speed)
+  {
+    intake.set(-speed);
+  }
+```
 
-This method just takes in a speed and sets the intake motors to that speed. 
+This one is the same but sets it to negative speed to out take balls
+```java
+public void upserializer1(double speed)
+  {
+    serializer1.set(-speed);
+  }
 
-This one is the same but sets it to - 0.5
+  public void upserializer2(double speed)
+  {
+    serializer2.set(-speed);
+  }
 
-This one is just like the last two but for the serializer 
+  public void downserializer1(double speed)
+  {
+    serializer1.set(speed);
+  }
+
+  public void downserializer2(double speed)
+  {
+    serializer2.set(speed);
+  }
+```
+These four are just like the last two but for the serializer motors 
 
 
 
