@@ -1,4 +1,4 @@
-# Over view
+# Overview
 The intake is in charge of taking in balls from the ground storing them. 
 # Theory 
 The intake has three neo 550s controlled by 3 spark maxes
@@ -7,8 +7,6 @@ The intake has three neo 550s controlled by 3 spark maxes
 Let's go through a line by line explanation of [Intake.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/subsystems/Intake.java) 
 
 ```java
-
-
 package frc.robot.subsystems;
 
 import com.ctre.phoenix.motorcontrol.TalonFXControlMode;
@@ -33,7 +31,7 @@ Again there is nothing really important in the imports. Just importing the libra
   public static CANSparkMax serializer1 = new CANSparkMax(consts.serializer1, MotorType.kBrushless);
 ```
 
-And again we have to define the motor controlers that make up the intake. Again not using static numbers like 4 but pulling numbers from [constants.Java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/Constants.java) 
+And again we have to define the motor controllers that make up the intake. Again not using static numbers like 4 but pulling numbers from [constants.Java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/Constants.java) 
 ```java
 public void retrieveBall(double speed)
   {
@@ -70,8 +68,6 @@ public void upserializer1(double speed)
     serializer2.set(speed);
   }
 ```
-These four are just like the last two but for the serializer motors 
+These four are just like the last two but for the serializer motors.
 
-
-
-
+[Shooter >](Shooter)
