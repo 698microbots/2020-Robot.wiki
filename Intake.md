@@ -7,7 +7,9 @@ Again there is nothing really important in the imports
 
 And again we have to create the motor controlers. Again not using static numbers like 4 but pulling numbers from constants. Java
 
-This method just takes in a speed and sets the speed of the motors at .5 if the speed passed is is greater than 0 for the intake 
+``
+
+This method just takes in a speed and sets the intake motors to that speed. 
 
 This one is the same but sets it to - 0.5
 
