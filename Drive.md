@@ -90,4 +90,29 @@ The m_odometry object is something supplied by WPI to determine where the robot 
     }
   }
 ```
-This is the real meat of the Drive, it's where the speed is set. Commands can call this method to set the speeds of both the left and right side of the chassis. It begins by checking to ensure the speeds are within a valid range. Our tip detection system, affectionately named *T I L T S H I F T*, then checks the NavX to determine if robot is tipping too far in one direction. If so, it drives the motors in the opposite direction to hopefully bring the robot down before it falls completely over. Not entirely necessary in this game as our robot is pretty short, but it allows the driver to worry less about tipping the robot and more about moving across the field quickly. If there is no tilt, we set all the motors to their desired percent outputs and return.
+This is the real meat of the Drive, it's where the speed is set. Commands can call this method to set the speeds of both the left and right side of the chassis. It begins by checking to ensure the speeds are within a valid range. Our tip detection system, affectionately named * **T I L T S H I F T** *, then checks the NavX to determine if robot is tipping too far in one direction. If so, it drives the motors in the opposite direction to hopefully bring the robot down before it falls completely over. Not entirely necessary in this game as our robot is pretty short, but it allows the driver to worry less about tipping the robot and more about moving across the field quickly. If there is no tilt, we set all the motors to their desired percent outputs and return.
+
+```java
+@Override
+  public void periodic() {
+    // This method will be called once per scheduler run
+    
+    // Don't exactly know if it's Yaw or Pitch
+    SmartDashboard.putNumber("YAW: ", navx.getYaw());
+    Rotation2d gyroAngle = Rotation2d.fromDegrees(-navx.getYaw());
+    
+    //Average position of the two encoders on each side
+    double right_position = ((FrontRight.getSelectedSensorPosition(0)*64.0/4096.0) + (BackRight.getSelectedSensorPosition(0)*64.0/4096.0))/2;
+    double left_position = ((FrontLeft.getSelectedSensorPosition(0)*64.0/4096.0) + (BackLeft.getSelectedSensorPosition(0)*64.0/4096.0))/2;
+    
+    // Update Odometry
+    m_pose = m_odometry.update(gyroAngle, left_position, right_position);
+	  
+	  SmartDashboard.putNumber("Drive X", m_pose.getTranslation().getX());
+    SmartDashboard.putNumber("Drive Y", m_pose.getTranslation().getY());
+    SmartDashboard.putNumber("Drive Angle", m_pose.getRotation().getDegrees());
+  }
+```
+Here we override the periodic function of the subsystem, which is called consistency throughout the match. Currently it is only being used to update the odometry of the robot. The angle of the robot(looking down on the field from above) is given by the NavX. The right and left positions are averaged values of the two encoders on their respective sides. The `*64.0/4096.0` converts the sensor units to actual rotations. Those data are given to the m_odometry object, which in turn updates the pose variable. We then display those predicted values on the Smartdashboard for driver reference.
+
+As it currently stands, this data is just nice to see. In the future we are planning on adding [trajectory following](https://docs.wpilib.org/en/latest/docs/software/examples-tutorials/trajectory-tutorial/trajectory-tutorial-overview.html) so we can make much more advanced autonomous routines.
