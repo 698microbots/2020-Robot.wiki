@@ -10,5 +10,6 @@ The file system for FRC java projects is a little scattered, but the important s
 
 Let's now get into the latter four files.
 
-[`Constants.java`](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/Constants.java) does, quite intuitively, store constants about the robot. You can explore it yourself; most of the entries are self-explanatory.
+[`Constants.java`](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/Constants.java) does, quite intuitively, store constants about the robot. You can explore it yourself; most of the entries are self-explanatory. The first two sections define the ports of various actuators and sensors, the next two define PID gains, and the last describes the initial position of the robot on the field for odometry purposes.
 
+[`Main.java`](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/Main.java) is really a formality required by Java itself. Look in there and you'll really only find the `main()` method, which is run on startup. Generally, we don't need to touch this file.
