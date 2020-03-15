@@ -10,3 +10,5 @@ Let's now talk about each subsystem in depth.
 [Drive >](Drive)
 
 [Intake >](Intake)
+
+[Shooter >](Shooter)
