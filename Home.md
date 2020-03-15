@@ -4,9 +4,9 @@ Although "The Guizhou Donkey" will [likely not compete](https://www.firstinspire
 
 This wiki serves as loose documentation for our work. We hope it is helpful for newcomers to FIRST, but we understand that our writing [may not be the clearest](https://www.youtube.com/watch?v=bZe5J8SVCYQ).
 
-Let's start with a quick rundown of all the different subsystems.
+Let's start with a quick rundown of the anatomy of the codebase.
 
-[Subsystems >](Subsystems)
+[Anatomy >](Anatomy)
 
 
 
