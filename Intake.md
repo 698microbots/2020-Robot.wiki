@@ -1,4 +1,7 @@
-The intake is in charge of taking in balls and storing them. It has three neo 550s controlled by 3 spark maxes
+# Over view
+The intake is in charge of taking in balls from the ground storing them. 
+# Theory 
+The intake has three neo 550s controlled by 3 spark maxes
 
 # line by line
 Let's go through a line by line explanation of [Intake.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/subsystems/Intake.java) 
