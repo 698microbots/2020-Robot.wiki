@@ -7,7 +7,7 @@ You can see in the back there are 4 [Falcon500](https://www.vexrobotics.com/vexp
 
 Our drive is what is referred to as a Differential Drive. It uses the difference (or lack thereof) in velocities to move the robot. There are other more *[exotic](https://www.chiefdelphi.com/t/pic-versadrop-grasshopper-drive/146402)* drivetrains, but ours is simple and has been proven to work well.
 
-| Side  |           | Right                                   |
+| Side  |           | Right                  |                |
 |-------|-----------|------------------------|----------------|
 |       | Direction | Forward                | Backward       |
 | Left  | Forward   | Forward                | Turn Clockwise |
