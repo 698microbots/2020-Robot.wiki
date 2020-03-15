@@ -24,11 +24,13 @@ Lets go through a line-by-line explanation of [Drive.java](https://github.com/69
 
 ```java
 package frc.robot.subsystems;
+
 import edu.wpi.first.wpilibj.SPI;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj.kinematics;
 import edu.wpi.first.wpilibj.geometry;
+
 import frc.robot.Constants;
 import com.ctre.phoenix.motorcontrol.FeedbackDevice;
 import com.ctre.phoenix.motorcontrol.TalonFXControlMode;
@@ -55,6 +57,37 @@ Pose2d m_pose = new Pose2d(consts.InitalX, consts.InitialY, new Rotation2d());
 ```
 
 We define the devices that make up the drivetrain, namely the TalonFXs and the NavX. Notice how the port numbers for the TalonFXs are not hardcoded numbers(i.e. not `new TalonFX(4)`), but rather values defined in [Constants.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/Constants.java).
-**Generally, port numbers should be kept as entries in Constants.java so they can be updated very quickly without having to check every file.**
+**Generally, port numbers should be kept as entries in Constants.java so they can be updated very quickly without having to manually update every file.**
 The m_odometry object is something supplied by WPI to determine where the robot is on the field. It takes in encoder values on each of the sides and gyroscope values to determine the pose, or location on the field, of the robot.
 
+```java
+// Set Speeds on Drive Train (Tank Drive)
+  public void setSpeed(double speed, double speed1) {
+    // Ensures speed and speed1 are within range [-1,1]
+		if(speed<-1) speed =-1;
+    if(speed>1) speed=1;
+    if(speed1<-1) speed1 =-1;
+    if(speed1>1) speed1=1;
+
+    SmartDashboard.putNumber("ROLL: ", navx.getRoll());
+    if(navx.getRoll() <= -10){
+      BackLeft.set(TalonFXControlMode.PercentOutput,-0.15);
+      FrontLeft.set(TalonFXControlMode.PercentOutput,-0.15);
+      BackRight.set(TalonFXControlMode.PercentOutput,0.15);
+		  FrontRight.set(TalonFXControlMode.PercentOutput,0.15);
+    }
+    else if(navx.getRoll() >= 10){
+      BackLeft.set(TalonFXControlMode.PercentOutput,0.15);
+      FrontLeft.set(TalonFXControlMode.PercentOutput,0.15);
+      BackRight.set(TalonFXControlMode.PercentOutput,-0.15);
+		  FrontRight.set(TalonFXControlMode.PercentOutput,-0.15);
+    }
+    else{
+      BackLeft.set(TalonFXControlMode.PercentOutput,speed);
+      FrontLeft.set(TalonFXControlMode.PercentOutput,speed);
+      BackRight.set(TalonFXControlMode.PercentOutput,speed1);
+		  FrontRight.set(TalonFXControlMode.PercentOutput,speed1);
+    }
+  }
+```
+This is the real meat of the Drive, it's where the speed is set. Commands can call this method to set the speeds of both the left and right side of the chassis. It begins by checking to ensure the speeds are within a valid range. Our tip detection system, affectionately named *T I L T S H I F T*, then checks the NavX to determine if robot is tipping too far in one direction. If so, it drives the motors in the opposite direction to hopefully bring the robot down before it falls completely over. Not entirely necessary in this game as our robot is pretty short, but it allows the driver to worry less about tipping the robot and more about moving across the field quickly. If there is no tilt, we set all the motors to their desired percent outputs and return.
