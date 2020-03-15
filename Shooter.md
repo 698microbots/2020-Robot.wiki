@@ -1,5 +1,5 @@
 ## Overview
-The Shooter utilizes a fly wheel to launch the power cells into the high goal. It is the final step required in order for the robot to score. It uses a single Falcon X motor with a gear ratio of 4:7. Key aspects and variables that were designed around were back-spin, compression, and angle. It was crucial in the prototyping phase to work out the numbers to make sure the design can actually score. 
+The Shooter utilizes a fly wheel to launch the power cells into the high goal. It is the final step required in order for the robot to score. It uses a single Falcon500 motor with a gear ratio of 4:7. Key aspects and variables that were designed around were back-spin, compression, and angle. **It was crucial in the prototyping phase to work out the numbers to make sure the design can actually score. **
 
 ## Design
 
