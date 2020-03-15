@@ -23,14 +23,12 @@ In addition, our drivetrain features a [NavX](https://pdocs.kauailabs.com/navx-m
 Lets go through a line-by-line explanation of [Drive.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/subsystems/Drive.java).
 
 `package frc.robot.subsystems;
-
 import edu.wpi.first.wpilibj.SPI;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj.kinematics;
 import edu.wpi.first.wpilibj.geometry;
 import frc.robot.Constants;
-
 import com.ctre.phoenix.motorcontrol.FeedbackDevice;
 import com.ctre.phoenix.motorcontrol.TalonFXControlMode;
 import com.ctre.phoenix.motorcontrol.can.TalonFX;
