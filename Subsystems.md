@@ -3,7 +3,7 @@ From a programming perspective, a **robot** is made up of various **subsystems**
 * Sensors - Encoders, Photoelectric, LIDARS, etc.
 * Constants - PID Gains, Starting configurations, etc.
 
-*although in the context of FRC programming we talk to **controllers** like solenoids or motor controllers as opposed to the actual device itself.
+*although, in the context of FRC programming, we talk to **controllers** like solenoids or motor controllers as opposed to the actual device itself.
 
 When we program subsystems, we usually have to implement three types of methods:
 * Getters
@@ -26,7 +26,3 @@ On our robot, there are 5 distinct subsystems that contain the robots functional
 Let's now talk about each subsystem in depth.
 
 [Drive >](Drive)
-
-[Intake >](Intake)
-
-[Shooter >](Shooter)
