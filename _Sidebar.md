@@ -2,3 +2,4 @@
 ## [Subsystems](Subsystems)
 ### [Drive](Drive)
 ### [Intake](Intake)
+### [Shooter](Shooter)
