@@ -3,11 +3,6 @@ The intake is in charge of taking in balls and storing them. It has three neo 55
 # line by line
 Let's go through a line by line explanation of [Intake.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/subsystems/Intake.java) 
 
-
-Again there is nothing really important in the imports
-
-And again we have to create the motor controlers. Again not using static numbers like 4 but pulling numbers from constants. Java
-
 ```java
 
 
@@ -24,7 +19,12 @@ import com.revrobotics.CANEncoder;
 import com.revrobotics.CANSparkMax;
 import com.revrobotics.EncoderType;
 import com.revrobotics.CANSparkMaxLowLevel.MotorType;
-'''
+```
+
+Again there is nothing really important in the imports
+
+And again we have to create the motor controlers. Again not using static numbers like 4 but pulling numbers from constants. Java
+
 This method just takes in a speed and sets the intake motors to that speed. 
 
 This one is the same but sets it to - 0.5
