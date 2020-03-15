@@ -8,4 +8,4 @@ There are 5 distinct subsystems that contain the robots functionality:
 Let's now talk about each subsystem in depth.
 
 [Drive >](Drive)
-[Intake >] (Intake) 
+[Intake >](Intake)
