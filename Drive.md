@@ -116,3 +116,5 @@ This is the real meat of the Drive, it's where the speed is set. Commands can ca
 Here we override the periodic function of the subsystem, which is called consistency throughout the match. Currently it is only being used to update the odometry of the robot. The angle of the robot(looking down on the field from above) is given by the NavX. The right and left positions are averaged values of the two encoders on their respective sides. The `*64.0/4096.0` converts the sensor units to actual rotations. Those data are given to the m_odometry object, which in turn updates the pose variable. We then display those predicted values on the Smartdashboard for driver reference.
 
 As it currently stands, this data is just nice to see. In the future we are planning on adding [trajectory following](https://docs.wpilib.org/en/latest/docs/software/examples-tutorials/trajectory-tutorial/trajectory-tutorial-overview.html) so we can make much more advanced autonomous routines.
+
+[Intake >](Intake)
