@@ -33,23 +33,26 @@ import frc.robot.Constants;
 import com.ctre.phoenix.motorcontrol.FeedbackDevice;
 import com.ctre.phoenix.motorcontrol.TalonFXControlMode;
 import com.ctre.phoenix.motorcontrol.can.TalonFX;
-import com.kauailabs.navx.frc.AHRS;```
+import com.kauailabs.navx.frc.AHRS;
+```
 
 Nothing super notable in these import statements; we do have to import special libraries for the NavX and TalonFXs (the motor controller built-in to the Falcon500 motors), though.
 
-`// Create variables
-  private static Constants consts = new Constants();
-  public static TalonFX FrontRight = new TalonFX(consts.FrontRight);
-  public static TalonFX FrontLeft = new TalonFX(consts.FrontLeft);
-  public static TalonFX BackRight = new TalonFX(consts.BackRight);
-  public static TalonFX BackLeft = new TalonFX(consts.BackLeft);
+```java
+// Create variables
+private static Constants consts = new Constants();
+public static TalonFX FrontRight = new TalonFX(consts.FrontRight);
+public static TalonFX FrontLeft = new TalonFX(consts.FrontLeft);
+public static TalonFX BackRight = new TalonFX(consts.BackRight);
+public static TalonFX BackLeft = new TalonFX(consts.BackLeft);
 
-  // Create NavX
-  public static AHRS navx = new AHRS(SPI.Port.kMXP);
+// Create NavX
+public static AHRS navx = new AHRS(SPI.Port.kMXP);
 	
-  // Create Differential Drive Odometry Object and pose
-  DifferentialDriveOdometry m_odometry;
-  Pose2d m_pose = new Pose2d(consts.InitalX, consts.InitialY, new Rotation2d());`
+// Create Differential Drive Odometry Object and pose
+DifferentialDriveOdometry m_odometry;
+Pose2d m_pose = new Pose2d(consts.InitalX, consts.InitialY, new Rotation2d());
+```
 
 We define the devices that make up the drivetrain, namely the TalonFXs and the NavX. Notice how the port numbers for the TalonFXs are not hardcoded numbers(i.e. not `new TalonFX(4)`), but rather values defined in [Constants.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/Constants.java).
 **Generally, port numbers should be kept as entries in Constants.java so they can be updated very quickly without having to check every file.**
