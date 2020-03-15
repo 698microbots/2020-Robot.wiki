@@ -21,7 +21,7 @@ import com.revrobotics.EncoderType;
 import com.revrobotics.CANSparkMaxLowLevel.MotorType;
 ```
 
-Again there is nothing really important in the imports
+Again there is nothing really important in the imports. Just importing the libraries for the spark maxes the we are using
 
 And again we have to create the motor controlers. Again not using static numbers like 4 but pulling numbers from constants. Java
 
