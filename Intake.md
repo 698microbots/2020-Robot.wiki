@@ -23,6 +23,13 @@ import com.revrobotics.CANSparkMaxLowLevel.MotorType;
 
 Again there is nothing really important in the imports. Just importing the libraries for the spark maxes the we are using
 
+```java
+  private static Constants consts = new Constants();
+  public static CANSparkMax intake = new CANSparkMax(consts.intake, MotorType.kBrushless);
+  public static CANSparkMax serializer2 = new CANSparkMax(consts.serializer2, MotorType.kBrushless);
+  public static CANSparkMax serializer1 = new CANSparkMax(consts.serializer1, MotorType.kBrushless);
+```
+
 And again we have to create the motor controlers. Again not using static numbers like 4 but pulling numbers from constants. Java
 
 This method just takes in a speed and sets the intake motors to that speed. 
