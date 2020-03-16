@@ -22,7 +22,7 @@ import com.revrobotics.EncoderType;
 import com.revrobotics.CANSparkMaxLowLevel.MotorType;
 ```
 
-Again there is nothing really important in the imports. Just importing the libraries for the spark maxes the we are using
+Again there is nothing really important in the imports. Just importing the libraries for the spark maxes that we are using
 
 ```java
   private static Constants consts = new Constants();
