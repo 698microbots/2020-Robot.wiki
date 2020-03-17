@@ -98,4 +98,6 @@ public void run(final double speed){
     shooter.set(ControlMode.Velocity, speed * 4096 / 600);
   }
 ```
-The run method is where all the magic happens. 
+The run method is where all the magic happens. One of the advantages/strengths of using TalonFX motors is its built-in PID control. With this, you can easily config your PID control without having to write your own PID code. The second parameter that shooter.set() takes in is typically in raw sensor units, and as a result, we converted it into rpm through a simple calculation (4096 sensor units/10ms * 1min/60s).
+
+*PDP Current Limit
