@@ -1,6 +1,6 @@
 ## Overview
 The Shooter utilizes a fly wheel to launch the power cells into the high goal. It is the final step required in order for the robot to score. It uses a single Falcon500 motor with a gear ratio of 4:7. Key aspects and variables that were designed around were back-spin, compression, and angle. **It was crucial in the prototyping phase to work out the numbers to make sure the design can actually score.** 
-Because the fly wheel does take time to speed up, we believed that it was necessary to create an indexer (a motorized component independent from the intake system). With the indexer, it allowed us to stop the power cells from shooting out of the robot while the fly wheel was spinning up to the desired rpm. 
+`br`Because the fly wheel does take time to speed up, we believed that it was necessary to create an indexer (a motorized component independent from the intake system). With the indexer, it allowed us to stop the power cells from shooting out of the robot while the fly wheel was spinning up to the desired rpm. 
 
 ## Design
 
