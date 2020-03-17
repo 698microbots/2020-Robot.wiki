@@ -102,3 +102,22 @@ The run method is where all the magic happens. One of the advantages/strengths o
 
 **PDP Current Limit**
 The motivation behind the pdp current limit implementation is to ensure that the motor does not stall. When a motor is stalling, the pdp is sending the maximum amount of current the TalonFX can take in. We use this number to our advantage. As seen in the code above, the motor can only turn when the pdp sends out less than 60 Amps and currentCounter == 0. The motor is turned off when the current supplied exceeds 60 and currentCounter is greater than 10. currentCounter increases by 1 every time the current supplied exceeds 60, and once the motor turns off, currentCounter is set to 100. The reason behind this is to ensure that the exceeded current supply is only instantaneous and not brief but reoccurring. The if statement (currentCounter > 0) reflects the previous statement because it subtracts 1 from currentCounter rather than turning on the motor again. 
+
+```java
+public void norun(){
+    shooter.set(ControlMode.PercentOutput,0);
+  }
+
+  public void index(double speed){
+    indexer.set(ControlMode.PercentOutput , speed);
+  }
+
+  public void indexstop(){
+    indexer.set(ControlMode.PercentOutput , 0);
+  }
+
+  public void getVelocity(){
+    SmartDashboard.putNumber("Shooter Velocity: ", shooter.getSelectedSensorVelocity(0)* 600 / 4096);
+  }
+```
+The rest of the methods in the subsystem are self-explanatory. The norun method turns off the shooter motor, the index method turns on the BAG motor attached to the indexer, and the index stop method turns off the BAG motor.
