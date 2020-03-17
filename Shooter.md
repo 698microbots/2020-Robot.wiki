@@ -15,7 +15,7 @@ there are a couple of key differences between the two designs:
 ## Line by Line
 Let us go over line by line of the shooting subsystem [Shooter.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/subsystems/Shooter.java). The goals of our shooter subsystem were to be able to easily turn on the indexer and set the fly wheel on our turret to spin a certain rpm defined by the user.
 
-'''
+```java
 package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -28,5 +28,5 @@ import com.ctre.phoenix.motorcontrol.can.TalonFX;
 import com.ctre.phoenix.motorcontrol.can.VictorSPX;
 
 import edu.wpi.first.wpilibj.PowerDistributionPanel;
-'''
+```
 We first import the necessary libraries. Most imports are pretty self-explanatory, and the only one that could stand out is the Power Distribution Panel library, which we will discuss later in this section.
