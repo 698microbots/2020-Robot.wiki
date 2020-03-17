@@ -5,3 +5,5 @@
      * [Intake](Intake)
      * [Shooter](Shooter)
      * [Turret](Turret)
+     * [Vision](Vision)
+     * [WOF](WOF)
