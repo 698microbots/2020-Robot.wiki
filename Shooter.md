@@ -51,3 +51,54 @@ private static int currentCounter = 0;
 ```
 Again, this section of code is pretty self-explanatory. One thing to keep in mind is that we decided to implement PID control to our shooter subsystem. The pdp and currentCounter variable will be discussed later in this section.
 
+```java
+public Shooter() {
+    shooter.configFactoryDefault();
+    shooter.configSelectedFeedbackSensor(FeedbackDevice.IntegratedSensor, kPIDLoopIdx, kTimeoutMs);
+
+    shooter.setSensorPhase(true);
+    SmartDashboard.putNumber("Shoot P: ", kP);
+    SmartDashboard.putNumber("Shoot I: ", kI);
+    SmartDashboard.putNumber("Shoot D: ", kD);
+    SmartDashboard.putNumber("Shoot F: ", kF);
+  }
+```
+The constructor declares the sensor that the TalonFX uses, configs the factory default, and sets sensor phase to be true. 
+
+```java
+public void run(final double speed){
+    
+    if(pdp.getCurrent(3) < 60){
+      if(CurrentCounter > 0) CurrentCounter--;
+      if(CurrentCounter == 0){
+        shooter.set(ControlMode.PercentOutput, speed);
+      }
+    }else{
+      CurrentCounter++;
+      if(CurrentCounter > 10)
+      {
+        CurrentCounter = 100;
+        shooter.set(ControlMode.PercentOutput, 0.0);
+      }  
+    }
+    SmartDashboard.putNumber("Shooter encoder: ", shooter.getSelectedSensorVelocity(0));
+    SmartDashboard.putNumber("Current Counter: ", CurrentCounter); 
+
+    kP = consts.shooterkP;
+    kI = consts.shooterkI;
+    kD = consts.shooterkD;
+    kF = consts.shooterkF;
+
+    shooter.configNominalOutputForward(0, kTimeoutMs);
+    shooter.configNominalOutputReverse(0, kTimeoutMs);
+    shooter.configPeakOutputForward(1, kTimeoutMs);
+    shooter.configPeakOutputReverse(-1, kTimeoutMs);
+
+    shooter.config_kF(kPIDLoopIdx, kF, kTimeoutMs);
+    shooter.config_kD(kPIDLoopIdx, kD, kTimeoutMs);
+    shooter.config_kI(kPIDLoopIdx, kI, kTimeoutMs);
+    shooter.config_kP(kPIDLoopIdx, kP, kTimeoutMs);
+
+    shooter.setInverted(true);
+    shooter.set(ControlMode.Velocity, speed * 4096 / 600);
+  }
