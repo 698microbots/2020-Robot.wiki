@@ -34,3 +34,20 @@ import edu.wpi.first.wpilibj.PowerDistributionPanel;
 We first import the necessary libraries. Most imports are pretty self-explanatory, and the only one that could stand out is the Power Distribution Panel library, which is discussed later in this section.
 
 ```java
+private static Constants consts = new Constants();
+public static TalonFX shooter = new TalonFX(consts.shooter);
+public static VictorSPX indexer = new VictorSPX(consts.indexer);
+
+public final int kPIDLoopIdx = 0;
+public final int kTimeoutMs = 30;
+
+public  double kF = consts.shooterkF;
+public  double kD = consts.shooterkD;
+public  double kI = consts.shooterkI;
+public  double kP = consts.shooterkP;
+
+public static PowerDistributionPanel pdp = new PowerDistributionPanel();
+private static int currentCounter = 0;
+```
+Again, this section of code is pretty self-explanatory. One thing to keep in mind is that we decided to implement PID control to our shooter subsystem. The pdp and currentCounter variable will be discussed later in this section.
+
