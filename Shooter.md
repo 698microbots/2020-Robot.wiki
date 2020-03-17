@@ -84,11 +84,6 @@ public void run(final double speed){
     SmartDashboard.putNumber("Shooter encoder: ", shooter.getSelectedSensorVelocity(0));
     SmartDashboard.putNumber("Current Counter: ", CurrentCounter); 
 
-    kP = consts.shooterkP;
-    kI = consts.shooterkI;
-    kD = consts.shooterkD;
-    kF = consts.shooterkF;
-
     shooter.configNominalOutputForward(0, kTimeoutMs);
     shooter.configNominalOutputReverse(0, kTimeoutMs);
     shooter.configPeakOutputForward(1, kTimeoutMs);
@@ -102,3 +97,5 @@ public void run(final double speed){
     shooter.setInverted(true);
     shooter.set(ControlMode.Velocity, speed * 4096 / 600);
   }
+```
+The run method is where all the magic happens. 
