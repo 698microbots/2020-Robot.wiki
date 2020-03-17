@@ -12,4 +12,5 @@ Here is our final design
 there are a couple of key differences between the two designs:
 1. Different Motor use:
 
-
+## Line by Line
+Let us go over line by line of the shooting subsystem [Shooter.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/subsystems/Shooter.java)
