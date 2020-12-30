@@ -4,15 +4,9 @@ The Shooter utilizes a fly wheel to launch the power cells into the high goal. I
 Because the fly wheel takes time to speed up, we believed that it was necessary to create an indexer (a motorized component independent from the intake system). With the indexer, it allowed us to stop the power cells from shooting out of the robot while the fly wheel was spinning up to the desired rpm. 
 
 ## Design
+Our first design used two 775 pros geared down. The 775pros are really fast, but have to be slowed down to prevent them from stalling.
 
-Here is our original prototype
-
-
-Here is our final design 
-
-
-there are a couple of key differences between the two designs:
-1. Different Motor use:
+We found that replacing these with two Falcon motors (geared up) greatly improved performance.
 
 ## Line by Line
 Let us go over line by line of the shooting subsystem [Shooter.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/subsystems/Shooter.java). The goals of our shooter subsystem were to be able to easily turn on the indexer and set the fly wheel on our turret to spin a certain rpm defined by the user.
