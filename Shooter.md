@@ -8,7 +8,7 @@ Our first design used two 775 pros geared down. The 775pros are really fast, but
 
 We found that replacing these with two Falcon motors (geared up) greatly improved performance. The Falcon motors have built in TalonFX motor controllers, so that is what you will see referenced in the code.
 
-There is an 
+There is a bag motor controlled by a Victor SPX to kick the pieces into the flywheel (indexer).
 
 ## Line by Line
 Let us go over line by line of the shooting subsystem [Shooter.java](https://github.com/698microbots/2020-Robot/blob/master/src/main/java/frc/robot/subsystems/Shooter.java). The goals of our shooter subsystem were to be able to easily turn on the indexer and set the fly wheel on our turret to spin a certain rpm defined by the user.
